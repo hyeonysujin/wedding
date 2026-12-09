@@ -527,61 +527,90 @@ if(shKakao)shKakao.onclick=async()=>{
 };
 
 // ===== v2: 지도 · 확대 보기 · 팝업 =====
-const NAVER_KEY='wi1i8g6ruk'; // 네이버 클라우드 플랫폼 > Maps > Web Dynamic Map 에서 발급한 Client ID 를 여기에 넣으면 실제 네이버 지도가 뜹니다
+const NAVER_KEY='%VITE_NAVER_MAP_CLIENT_ID%'; // 네이버 클라우드 플랫폼 > Maps > Web Dynamic Map 에서 발급한 Client ID 를 여기에 넣으면 실제 네이버 지도가 뜹니다
 function initNaverMap(){
-  if(!NAVER_KEY)return;
-  const sc=document.createElement('script');
-  sc.src='https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId='+NAVER_KEY+'&submodules=geocoder';
-  sc.onload=()=>document.querySelectorAll('.mapbox[data-addr]').forEach(box=>naver.maps.Service.geocode({query:box.dataset.addr},(st,res)=>{
-    const a=st===naver.maps.Service.Status.OK&&res.v2.addresses[0]; if(!a)return;
-    const p=new naver.maps.LatLng(a.y,a.x);
-    const m=new naver.maps.Map(box.querySelector('.map-live'),{center:p,zoom:17,scaleControl:false,mapDataControl:false,zoomControl:false});
-    new naver.maps.Marker({position:p,map:m});
-    box.classList.add('live');
-  }));
+  if (!NAVER_KEY || NAVER_KEY.startsWith('%')) {
+    console.error('Naver Map API Key is missing');
+    return;
+  }
+
+  // 이미 로딩된 SDK가 있다면 재사용
+  if (window.naver?.maps?.Service?.geocode) {
+    renderNaverMaps();
+    return;
+  }
+
+  const sc = document.createElement('script');
+
+  sc.src = 'https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId='
+    + NAVER_KEY
+    + '&submodules=geocoder';
+
+  sc.onload = () => {
+    console.log('Naver SDK loaded');
+    console.log('Service:', window.naver?.maps?.Service);
+    console.log('Geocode:', window.naver?.maps?.Service?.geocode);
+
+    if (!window.naver?.maps?.Service?.geocode) {
+      console.error('Geocoder module is not available');
+      return;
+    }
+
+    renderNaverMaps();
+  };
+
+  sc.onerror = () => {
+    console.error('Naver Maps SDK loading failed');
+  };
+
   document.head.appendChild(sc);
 }
-addEventListener('DOMContentLoaded',()=>{
-  if(document.documentElement.classList.contains('ed-on')||document.querySelector('.ED'))return; // 편집기에서는 동작 안 함
-  initNaverMap();
-  document.addEventListener('click',e=>{const t=e.target.closest('[data-href]');if(!t)return;const h=t.dataset.href;if(/^https?:/.test(h))window.open(h,'_blank','noopener');else location.href=h});
-  // 팝업 사진 페이지
-  const pop=document.getElementById('pop');
-  const scrim=document.createElement('div');scrim.id='popscrim';
-  const tip=document.createElement('div');tip.className='poptip';tip.textContent='TAP TO CLOSE';
-  if(pop){
-    document.body.append(scrim,pop,tip);pop.classList.add('pop-live');
-    const open=()=>{pop.scrollTop=0;pop.classList.add('open');scrim.classList.add('open');tip.classList.add('open');document.documentElement.style.overflow='hidden'};
-    const close=()=>{pop.classList.remove('open');scrim.classList.remove('open');tip.classList.remove('open');document.documentElement.style.overflow=''};
-    pop.addEventListener('click',close);scrim.addEventListener('click',close);
-    document.addEventListener('click',e=>{if(e.target.closest('[data-pop]'))open()});
-    document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-  }
-  // 사진 확대 보기
-  const lb=document.createElement('div');lb.id='lb';
-  lb.innerHTML='<div class="cnt"></div><button class="nv p" aria-label="이전">‹</button><img alt=""><button class="nv n" aria-label="다음">›</button>';
-  document.body.appendChild(lb);
-  const im=lb.querySelector('img'),cnt=lb.querySelector('.cnt');
-  let list=[],at=0;
-  const show=i=>{at=(i+list.length)%list.length;im.style.opacity=0;im.onload=()=>im.style.opacity=1;im.src=list[at].src;cnt.textContent=(at+1)+'  /  '+list.length;if(im.complete)im.style.opacity=1};
-  const shut=()=>{lb.classList.remove('open');document.documentElement.style.overflow=''};
-  document.addEventListener('click',e=>{
-    const f=e.target.closest('[data-lb]');if(!f)return;
-    list=[...document.querySelectorAll('main [data-lb] img')].map(i=>({src:i.currentSrc||i.src,r:i.getBoundingClientRect()}));
-    const mine=f.querySelector('img');
-    list=[...document.querySelectorAll('main [data-lb] img')].sort((a,b)=>{const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();return Math.abs(ra.top-rb.top)>30?ra.top-rb.top:ra.left-rb.left}).map(i=>({src:i.currentSrc||i.src,el:i}));
-    lb.classList.add('open');document.documentElement.style.overflow='hidden';
-    show(list.findIndex(x=>x.el===mine));
-  });
-  lb.addEventListener('click',e=>{if(e.target.closest('.nv'))return;shut()});
-  lb.querySelector('.p').addEventListener('click',e=>{e.stopPropagation();show(at-1)});
-  lb.querySelector('.n').addEventListener('click',e=>{e.stopPropagation();show(at+1)});
-  let sx=0,sy=0,moved=false;
-  lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;moved=false},{passive:true});
-  lb.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4){moved=true;show(at+(dx<0?1:-1));e.preventDefault()}});
-  document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')shut();if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)});
-});
 
+function renderNaverMaps() {
+  document.querySelectorAll('.mapbox[data-addr]').forEach(box => {
+    if (box.dataset.mapInitialized === 'true') return;
+
+    box.dataset.mapInitialized = 'true';
+
+    naver.maps.Service.geocode(
+      { query: box.dataset.addr },
+      (status, response) => {
+        const address =
+          status === naver.maps.Service.Status.OK &&
+          response?.v2?.addresses?.[0];
+
+        if (!address) {
+          console.error('Geocoding failed:', box.dataset.addr, status);
+          box.dataset.mapInitialized = 'false';
+          return;
+        }
+
+        const position = new naver.maps.LatLng(
+          address.y,
+          address.x
+        );
+
+        const map = new naver.maps.Map(
+          box.querySelector('.map-live'),
+          {
+            center: position,
+            zoom: 17,
+            scaleControl: false,
+            mapDataControl: false,
+            zoomControl: false
+          }
+        );
+
+        new naver.maps.Marker({
+          position,
+          map
+        });
+
+        box.classList.add('live');
+      }
+    );
+  });
+}
 
 /* D-day */
 (function(){var d=document.getElementById('dd6d');if(!d)return;var T=new Date('2027-01-24T11:30:00+09:00').getTime(),h=document.getElementById('dd6h'),i=document.getElementById('dd6i'),c=document.getElementById('dd6s'),m=document.getElementById('dd6m');
