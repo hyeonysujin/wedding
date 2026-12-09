@@ -28,7 +28,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--kr);font-weight:300
 .wrap{max-width:520px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line);background:var(--bg);position:relative}
 @media(max-width:520px){.wrap{border:0}}
 /* PC·태블릿: 청첩장 양옆 웜 그레이지 */
-@media(min-width:521px){html,body{background:#F3F1EB url(img/s-a525c461.jpg) 0 0/300px auto;background-blend-mode:multiply}.wrap{border:0;box-shadow:0 0 40px rgba(20,28,18,.14)}}
+@media(min-width:521px){html,body{background:#EEEDEA url(img/s-a525c461.jpg) 0 0/300px auto;background-blend-mode:multiply}.wrap{border:0;box-shadow:0 0 40px rgba(20,28,18,.14)}}
 
 /* labels */
 .mono{font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.22em;text-transform:uppercase}
@@ -98,7 +98,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--kr);font-weight:300
 .parents strong{font-weight:600;font-size:14px;letter-spacing:.2em}
 
 /* 종이 질감 */
-.wrap{background:#F4EFE4 url(img/paper-sand.jpg) 0 0/100% auto;container-type:inline-size;overflow:clip}
+.wrap{background:#EFEDE8 url(img/paper-gray.jpg) 0 0/100% auto;container-type:inline-size;overflow:clip}
 
 /* 메인 카드: 화면 너비에 비례해서 커지고 작아짐 */
 .card{position:relative;aspect-ratio:375/567;line-height:1;font-weight:400;color:#1c1f1c}
@@ -218,6 +218,20 @@ body{background:var(--bg);color:var(--ink);font-family:var(--kr);font-weight:300
 .map-fb .tag b{display:block;font-weight:600;font-size:3.2cqw}
 .map-fb .tag small{display:block;font-size:2.4cqw;letter-spacing:.14em;color:#4F5D49}
 .info{margin-top:5cqw}
+
+.acc .li{padding:3.6cqw 1cqw;border-top:1px solid rgba(28,31,28,.09);font-size:3.4cqw}
+.acc .li .nm{display:flex;align-items:baseline;gap:3cqw;font-family:"Times New Roman",Tinos,"Noto Serif KR",serif;font-size:3.4cqw;letter-spacing:-.04em;color:rgb(28,31,28)}
+.acc .li .nm b{font-weight:600;min-width:12.5cqw}
+.acc .li .nm span{font-weight:300;letter-spacing:-.02em}
+.acc .cp{border:0;padding:1.6cqw;opacity:.7;display:flex}
+.acc .cp svg{width:4.4cqw;height:4.4cqw}
+/* more stories */
+.tw{display:inline-block;position:relative;text-align:left;font-family:"Noto Sans KR","Noto Serif KR",sans-serif;font-weight:700;font-size:2.35cqw;color:#fff;letter-spacing:.3em}
+.tw .gh{visibility:hidden}
+.tw .lv{position:absolute;left:0;top:0;white-space:pre}
+.tw .cr{display:inline-block;width:.09em;height:1.05em;margin-left:.12em;background:currentColor;vertical-align:-.18em;opacity:.9}
+.tw .cr.bl{animation:crb 1s steps(1) infinite}
+@keyframes crb{0%,100%{opacity:.9}50%{opacity:0}}
 /* v6 */
 .lab6{font-size:2.05cqw;letter-spacing:.22em;text-indent:.22em;line-height:1.8;font-weight:300;color:rgb(28,31,28);text-align:center}
 .cal6{position:absolute;left:10cqw;width:80cqw;z-index:5;color:rgb(28,31,28);font-family:"Times New Roman",Tinos,"Noto Serif KR",serif}
@@ -234,14 +248,14 @@ body{background:var(--bg);color:var(--ink);font-family:var(--kr);font-weight:300
 .dd6 .m6{font-size:3.3cqw;font-weight:300;letter-spacing:-.01em;line-height:1.9;margin-top:6.5cqw}
 .dd6 .m6 em{font-style:normal;color:#8c9a84}
 .gift p.wlab{margin:0 0 7cqw;font-size:2.05cqw;letter-spacing:.22em;text-indent:.22em;line-height:1.8;font-weight:300;color:rgb(28,31,28)}
-.acc button.h .mono{font-family:"Times New Roman",Tinos,"Noto Serif KR",serif;font-size:3.4cqw!important;letter-spacing:-.04em!important;font-weight:300!important;text-transform:none;color:rgb(28,31,28)}
+.acc button.h .mono{font-family:"Times New Roman",Tinos,"Noto Serif KR",serif;font-size:3.207cqw!important;letter-spacing:-.01em!important;font-weight:300!important;text-transform:none;color:rgb(28,31,28)}
 .sharesec{position:relative}
 
 /* 팝업 사진 페이지 */
 .popsec{container-type:inline-size}
 #popscrim{position:fixed;inset:0;z-index:290;background:rgba(22,26,20,.62);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
 #popscrim.open{opacity:1;visibility:visible}
-.popsec.pop-live{position:fixed!important;top:0;bottom:0;left:0;right:0;height:auto!important;width:min(100vw,520px);margin:0 auto;overflow-x:hidden;overflow-y:auto;z-index:300;background:#F4EFE4 url(img/paper-sand.jpg) 0 0/100% auto;opacity:0;visibility:hidden;transform:translateY(2.5vh);transition:opacity .45s ease,transform .45s ease,visibility .45s;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;cursor:pointer;box-shadow:0 0 60px rgba(0,0,0,.28)}
+.popsec.pop-live{position:fixed!important;top:0;bottom:0;left:0;right:0;height:auto!important;width:min(100vw,520px);margin:0 auto;overflow-x:hidden;overflow-y:auto;z-index:300;background:#EFEDE8 url(img/paper-gray.jpg) 0 0/100% auto;opacity:0;visibility:hidden;transform:translateY(2.5vh);transition:opacity .45s ease,transform .45s ease,visibility .45s;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;cursor:pointer;box-shadow:0 0 60px rgba(0,0,0,.28)}
 .popsec.pop-live.open{opacity:1;visibility:visible;transform:none}
 .poptip{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));z-index:310;text-align:center;font-size:9px;letter-spacing:.34em;text-indent:.34em;color:rgba(28,31,28,.55);pointer-events:none;opacity:0;transition:opacity .4s;text-shadow:0 0 8px #F6F5F2,0 0 8px #F6F5F2}
 .poptip.open{opacity:1}
@@ -251,11 +265,14 @@ body{background:var(--bg);color:var(--ink);font-family:var(--kr);font-weight:300
 #lb img{max-width:100vw;max-height:88vh;max-height:88dvh;object-fit:contain;user-select:none;-webkit-user-drag:none;transition:opacity .25s}
 #lb .cnt{position:absolute;top:calc(18px + env(safe-area-inset-top));left:0;right:0;text-align:center;color:rgba(247,245,238,.7);font-size:10px;letter-spacing:.3em;text-indent:.3em}
 #lb .x{position:absolute;top:calc(10px + env(safe-area-inset-top));right:8px;width:44px;height:44px;background:none;border:0;color:rgba(247,245,238,.85);font-size:26px;font-weight:200;cursor:pointer}
-#lb .nv{position:absolute;top:50%;width:48px;height:64px;margin-top:-32px;background:none;border:0;color:rgba(247,245,238,.55);font-size:30px;font-weight:200;cursor:pointer}
-#lb .nv.p{left:2px}#lb .nv.n{right:2px}
-@media(max-width:600px){#lb .nv{display:none}}
+#lb .nv{position:absolute;top:0;bottom:0;width:24vw;max-width:130px;margin:0;display:flex;align-items:center;background:none;border:0;color:rgba(247,245,238,.8);font-size:56px;font-weight:300;text-shadow:0 0 8px rgba(0,0,0,.55);cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:2}
+#lb .nv.p{left:0;justify-content:flex-start;padding-left:10px}#lb .nv.n{right:0;justify-content:flex-end;padding-right:10px}
+#lb .nv:active{background:linear-gradient(90deg,rgba(255,255,255,.07),transparent)}#lb .nv.n:active{background:linear-gradient(270deg,rgba(255,255,255,.07),transparent)}
 </style>
-<link id="used-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=La+Belle+Aurore&amp;family=Noto+Sans+KR:wght@100..900&amp;display=swap"><style id="used-fonts-rule">[data-font] *:not([data-font]){font-family:inherit!important}</style></head>
+<link id="used-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=La+Belle+Aurore&amp;family=Noto+Sans+KR:wght@100..900&amp;display=swap"><style id="used-fonts-rule">[data-font] *:not([data-font]){font-family:inherit!important}</style><link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
 <body>
 
 <main class="wrap">
@@ -269,7 +286,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--kr);font-weight:300
   <div class="frame c-photo" data-x="2.809" data-y="13.537" style="translate: 2.809cqw 13.537cqw; width: 38.596cqw; height: 43.492cqw; aspect-ratio: auto; z-index: 8;"><img src="img/main-bw.jpg" alt="손을 잡고 돌아보며 웃는 동현과 수진" data-zoom="1" style="object-position: 100% 30%; transform-origin: 100% 30%;"></div>
   <span class="t bot c-day" data-x="1.869" data-y="-0.350" style="translate: 1.869cqw -0.35cqw; font-size: 2.4cqw; z-index: 9; text-align: center; line-height: 2; letter-spacing: 0.12em;">JAN 24, 2027</span><span class="t bot c-day" data-x="65.389" data-y="-0.350" style="translate: 65.389cqw -0.35cqw; font-size: 2.4cqw; z-index: 9; text-align: right; line-height: 2; letter-spacing: 0.12em;">SIKMULGWAN ph<br></span>
   
-<div class="frame free" style="position: absolute; width: 18.417cqw; height: 12.183cqw; z-index: 11; left: 30cqw; top: 41.977cqw; translate: 10.791cqw -28.665cqw; aspect-ratio: auto; opacity: 1;" data-x="10.791" data-y="-28.665"><img alt="" src="img/s-af4bb172.png"></div><div class="frame free" style="position:absolute;width:100cqw;height:136cqw;z-index:-1;translate:0cqw 0cqw;aspect-ratio:auto;opacity:0.9;left:0cqw;top:0cqw" data-x="0.000" data-y="0.000"><img alt="" src="img/card-sand.jpg" data-zoom="1" style="object-position: 81% 0%; transform-origin: 81% 0%;"></div></section>
+<div class="frame free" style="position: absolute; width: 18.417cqw; height: 12.183cqw; z-index: 11; left: 30cqw; top: 41.977cqw; translate: 10.791cqw -28.665cqw; aspect-ratio: auto; opacity: 1;" data-x="10.791" data-y="-28.665"><img alt="" src="img/s-af4bb172.png"></div><div class="frame free" style="position:absolute;width:100cqw;height:136cqw;z-index:-1;translate:0cqw 0cqw;aspect-ratio:auto;opacity:0.9;left:0cqw;top:0cqw" data-x="0.000" data-y="0.000"><img alt="" src="img/card-gray.jpg" data-zoom="1" style="object-position: 81% 0%; transform-origin: 81% 0%;"></div></section>
 
 <!-- INVITATION -->
 <section class="invite" style="position: relative; height: 412cqw; isolation: isolate;">
@@ -289,10 +306,10 @@ body{background:var(--bg);color:var(--ink);font-family:var(--kr);font-weight:300
 </section><section class="blank" style="position: relative; height: 365.212cqw; isolation: isolate; aspect-ratio: auto;">
 <div class="free-t lab6" style="position:absolute;left:0;width:100%;top:15.4cqw;z-index:5;translate:0cqw 0cqw" data-x="0.000" data-y="0.000">GALLERY</div>
 <div class="frame free" data-lb="" style="position: absolute; width: 73.808cqw; height: 102.287cqw; z-index: 6; left:13.097cqw; top:28.300cqw; translate:0cqw 0cqw; aspect-ratio: auto;" data-x="0.000" data-y="0.000"><img alt="" src="img/s-2b585e91.jpg" data-zoom="1" style="object-position: 100% 77%; transform-origin: 100% 77%;"></div><div class="frame free" data-lb="" style="position:absolute;width:33.383399999999995cqw;height:46.75cqw;z-index:4;translate:0cqw 0cqw;aspect-ratio:auto;left:0cqw;top:143.684cqw;" data-x="0.000" data-y="0.000"><img alt="" src="img/s-4d3d1c96.jpg" data-zoom="1" style="object-position: 50% 100%; transform-origin: 50% 100%;"></div><div class="frame free" data-lb="" style="position:absolute;width:33.3334cqw;height:46.75cqw;z-index:4;translate:0cqw 0cqw;aspect-ratio:auto;left:66.6667cqw;top:143.684cqw;" data-x="0.000" data-y="0.000"><img alt="" src="img/s-842405da.jpg" data-zoom="1" style="object-position: 0% 100%; transform-origin: 0% 100%;"></div>
-<div class="frame free" data-lb="" style="position:absolute;width:33.3334cqw;height:46.75cqw;z-index:4;translate:0cqw 0cqw;aspect-ratio:auto;left:0cqw;top:190.434cqw;" data-x="0.000" data-y="0.000"><img alt="" src="img/g-hold.jpg" style="object-position:50% 55%"></div>
+<div class="frame free" data-lb="" style="position:absolute;width:33.3334cqw;height:46.75cqw;z-index:4;translate:0cqw 0cqw;aspect-ratio:auto;left:0cqw;top:190.434cqw;" data-x="0.000" data-y="0.000"><img alt="" src="img/g-new4.jpg" style="object-position:50% 40%"></div>
 <div class="frame free" data-lb="" style="position:absolute;width:33.3334cqw;height:46.75cqw;z-index:4;translate:0cqw 0cqw;aspect-ratio:auto;left:33.3333cqw;top:190.434cqw;" data-x="0.000" data-y="0.000"><img alt="" src="img/g-bw.jpg" style="object-position:50% 35%"></div>
-<div class="frame free" data-lb="" style="position:absolute;width:33.3334cqw;height:46.75cqw;z-index:4;translate:0cqw 0cqw;aspect-ratio:auto;left:66.6667cqw;top:190.434cqw;" data-x="0.000" data-y="0.000"><img alt="" src="img/g-willow.jpg" style="object-position:50% 70%"></div>
-<div class="frame free" data-lb="" style="position:absolute;width:33.383399999999995cqw;height:46.75cqw;z-index:4;translate:0cqw 0cqw;aspect-ratio:auto;left:33.3333cqw;top:143.684cqw;" data-x="0.000" data-y="0.000"><img alt="" src="img/s-5d6b0e1c.jpg"></div><div class="frame free" data-pop="" style="position:absolute;width:100cqw;height:126.528cqw;z-index:4;translate:0cqw 0cqw;aspect-ratio:auto;left:0cqw;top:237.184cqw;" data-x="0.000" data-y="0.000"><img alt="" src="img/s-5e4b27ff.png"></div><div class="free-t" data-pop="" style="position: absolute; left: 0px; width: 100cqw; text-align: center; white-space: pre; top:275.814cqw; z-index: 6; font-size: 2.05cqw; letter-spacing: 0.38em; line-height: 1.8; color: rgba(247, 245, 238, 0.72); translate:0cqw 0cqw;" data-x="0.000" data-y="0.000">MORE STORIES  &gt;</div></section>
+<div class="frame free" data-lb="" style="position:absolute;width:33.3334cqw;height:46.75cqw;z-index:4;translate:0cqw 0cqw;aspect-ratio:auto;left:66.6667cqw;top:190.434cqw;" data-x="0.000" data-y="0.000"><img alt="" src="img/g-new6.jpg" style="object-position:50% 55%"></div>
+<div class="frame free" data-lb="" style="position:absolute;width:33.383399999999995cqw;height:46.75cqw;z-index:4;translate:0cqw 0cqw;aspect-ratio:auto;left:33.3333cqw;top:143.684cqw;" data-x="0.000" data-y="0.000"><img alt="" src="img/s-5d6b0e1c.jpg"></div><div class="frame free" data-pop="" style="position:absolute;width:100cqw;height:126.528cqw;z-index:4;translate:0cqw 0cqw;aspect-ratio:auto;left:0cqw;top:237.184cqw;" data-x="0.000" data-y="0.000"><img alt="" src="img/s-5e4b27ff.png"></div><div class="free-t" data-pop="" style="position: absolute; left: 0px; width: 100cqw; text-align: center; white-space: pre; top:275.814cqw; z-index: 6; font-size: 2.05cqw; letter-spacing: 0.38em; line-height: 1.8; color: rgba(247, 245, 238, 0.72); translate:0cqw 0cqw;" data-x="0.000" data-y="0.000"><span class="tw" id="twl"><span class="gh">MORE STORIES &nbsp;&gt;</span><span class="lv"><span class="tt"></span><i class="cr bl"></i></span></span></div></section>
 
 <!-- DATE -->
 
@@ -385,7 +402,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--kr);font-weight:300
       <div class="free-t" style="position:absolute;left:0;width:100%;text-align:center;white-space:normal;word-break:keep-all;color:rgb(28,31,28);z-index:5;line-height:1.95;translate:0cqw 0cqw;top:302cqw;font-weight:300;font-size:3.207cqw;letter-spacing:-.01em" data-x="0.000" data-y="0.000">일시 : 2027년 1월 24일 일요일 오전 7시 50분 출발<br>장소 : 강원 평창군 진부면 진부중앙로 27<br>하나로마트 진부농협 경제부 주차장</div>
     </div>
   </div>
-<div class="free-t" style="position: absolute; white-space: pre; font-size: 2.05cqw; line-height: 3.69cqw; z-index: 5; left: 34cqw; top: 41.753cqw; letter-spacing: 0.451cqw; text-align: center; translate: 9.251cqw -27.921cqw; margin: 0px; font-family: &quot;Times New Roman&quot;, Tinos, &quot;Noto Serif KR&quot;, serif; font-weight: 300; font-style: normal; color: rgb(28, 31, 28); text-transform: none; transform-origin: 30.1416px 6.91406px;" data-x="9.251" data-y="-27.921">LOCATION</div><div class="free-t" style="position: absolute; white-space: pre; font-size:3.99cqw; line-height: 7.092cqw; z-index: 5; left: 34cqw; top: 73.422cqw; translate: 3.752cqw -47.522cqw; letter-spacing:-0.04cqw; font-weight:600; color: rgba(28, 31, 28, 0.8); margin: 0px; font-family: &quot;Times New Roman&quot;, Tinos, &quot;Noto Serif KR&quot;, serif; font-style: normal; text-transform: none; text-align: center; transform-origin: 77.959px 13.2959px;" data-x="3.752" data-y="-47.522">식물관PH 웨딩</div><div class="free-t" style="position: absolute; white-space: pre; font-size: 3.13cqw; line-height: 2; z-index: 5; left: 34cqw; top: 87.2cqw; translate: -19.205cqw 32.696cqw; font-weight: 600; font-family: &quot;Noto Sans KR&quot;, &quot;Noto Serif KR&quot;, serif; color: rgb(255, 255, 255); padding: 1.32cqw 2.4cqw; background-color: rgb(75, 62, 53);;cursor:pointer" data-x="-19.205" data-y="32.696" data-href="https://map.naver.com/p/entry/place/1121708764" data-fw="1" data-font="Noto Sans KR" data-pad="2.40">네이버 지도</div><div class="free-t" style="position: absolute; white-space: pre; font-size: 3.13cqw; line-height: 2; z-index: 5; left: 34cqw; top: 87.2cqw; translate: 11.232cqw 32.695cqw; font-weight: 600; font-family: &quot;Noto Sans KR&quot;, &quot;Noto Serif KR&quot;, serif; color: rgb(255, 255, 255); padding: 1.32cqw 2.4cqw; background-color: rgb(75, 62, 53);;cursor:pointer" data-x="11.232" data-y="32.695" data-href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EA%B4%91%ED%8F%89%EB%A1%9C34%EA%B8%B8%2024" data-fw="1" data-font="Noto Sans KR" data-pad="2.40">카카오맵</div><div class="free-t" style="position: absolute; white-space: pre; font-size: 3.13cqw; line-height: 2; z-index: 5; left: 34cqw; top: 87.2cqw; translate: 38.49cqw 32.695cqw; font-weight: 600; font-family: &quot;Noto Sans KR&quot;, &quot;Noto Serif KR&quot;, serif; color: rgb(255, 255, 255); padding: 1.32cqw 2.4cqw; background-color: rgb(75, 62, 53);;cursor:pointer" data-x="38.490" data-y="32.695" data-href="tmap://search?name=%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EA%B4%91%ED%8F%89%EB%A1%9C34%EA%B8%B8%2024" data-fw="1" data-font="Noto Sans KR" data-pad="2.40">티맵</div><div class="free-t" style="position: absolute; white-space: pre; font-size: 3.13cqw; line-height: 2; z-index: 5; left: 34cqw; top: 87.2cqw; translate: -3.094cqw 79.599cqw; font-weight: 600; font-family: &quot;Noto Sans KR&quot;, &quot;Noto Serif KR&quot;, serif; color: rgb(28, 31, 28); padding: 1.32cqw 2.4cqw; background-color: rgb(247, 245, 238); border: 1px solid rgb(74, 61, 52);;cursor:pointer" data-x="-3.094" data-y="79.599" data-href="https://map.naver.com/p/search/%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%88%98%EC%84%9C%EB%8F%99%20735" data-fw="1" data-font="Noto Sans KR" data-pad="2.40">공영주차장 지도 바로가기</div><div class="box free" style="position: absolute; width: 25.249cqw; height: 10.276cqw; border: 0px; z-index: 1; left: 24.933cqw; top: 113.341cqw; aspect-ratio: auto; translate: -13.1cqw 5.82cqw; background-color: rgb(75, 62, 53); border-radius: 0px;" data-x="-13.100" data-y="5.820"></div><div class="box free" style="position: absolute; width: 21.673cqw; height: 10.276cqw; border: 0px; z-index: 1; left: 24.933cqw; top: 113.341cqw; aspect-ratio: auto; translate: 17.383cqw 5.819cqw; background-color: rgb(75, 62, 53); border-radius: 0px;" data-x="17.383" data-y="5.819"></div><div class="box free" style="position: absolute; width: 15.524cqw; height: 10.275cqw; border: 0px; z-index: 1; left: 24.933cqw; top: 113.341cqw; aspect-ratio: auto; translate: 44.908cqw 5.819cqw; background-color: rgb(75, 62, 53); border-radius: 0px;" data-x="44.908" data-y="5.819"></div></section>
+<div class="free-t" style="position: absolute; white-space: pre; font-size: 2.05cqw; line-height: 3.69cqw; z-index: 5; left: 34cqw; top: 41.753cqw; letter-spacing: 0.451cqw; text-align: center; translate: 9.251cqw -27.921cqw; margin: 0px; font-family: &quot;Times New Roman&quot;, Tinos, &quot;Noto Serif KR&quot;, serif; font-weight: 300; font-style: normal; color: rgb(28, 31, 28); text-transform: none; transform-origin: 30.1416px 6.91406px;" data-x="9.251" data-y="-27.921">LOCATION</div><div class="free-t" style="position: absolute; white-space: pre; font-size:3.99cqw; line-height: 7.092cqw; z-index: 5; left: 34cqw; top: 73.422cqw; translate: 3.752cqw -47.522cqw; letter-spacing:-0.04cqw; font-weight:600; color: rgba(28, 31, 28, 0.8); margin: 0px; font-family: &quot;Times New Roman&quot;, Tinos, &quot;Noto Serif KR&quot;, serif; font-style: normal; text-transform: none; text-align: center; transform-origin: 77.959px 13.2959px;" data-x="3.752" data-y="-47.522">식물관PH 웨딩</div><div class="mapbtns" style="position:absolute;left:0;width:100%;top:119.895cqw;display:flex;justify-content:center;gap:3.6cqw;z-index:5"><div class="free-t" style="white-space: pre; font-size: 3.13cqw; line-height: 2; font-weight: 600; font-family: &quot;Noto Sans KR&quot;, &quot;Noto Serif KR&quot;, serif; color: rgb(255, 255, 255); padding: 1.32cqw 2.4cqw; background-color: rgb(75, 62, 53);cursor:pointer;position:static;white-space:pre;flex:none;margin:0" data-x="0.000" data-y="0.000" data-href="https://map.naver.com/p/entry/place/1121708764" data-fw="1" data-font="Noto Sans KR" data-pad="2.40">네이버 지도</div><div class="free-t" style="white-space: pre; font-size: 3.13cqw; line-height: 2; font-weight: 600; font-family: &quot;Noto Sans KR&quot;, &quot;Noto Serif KR&quot;, serif; color: rgb(255, 255, 255); padding: 1.32cqw 2.4cqw; background-color: rgb(75, 62, 53);cursor:pointer;position:static;white-space:pre;flex:none;margin:0" data-x="0.000" data-y="0.000" data-href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EA%B4%91%ED%8F%89%EB%A1%9C34%EA%B8%B8%2024" data-fw="1" data-font="Noto Sans KR" data-pad="2.40">카카오맵</div><div class="free-t" style="white-space: pre; font-size: 3.13cqw; line-height: 2; font-weight: 600; font-family: &quot;Noto Sans KR&quot;, &quot;Noto Serif KR&quot;, serif; color: rgb(255, 255, 255); padding: 1.32cqw 2.4cqw; background-color: rgb(75, 62, 53);cursor:pointer;position:static;white-space:pre;flex:none;margin:0" data-x="0.000" data-y="0.000" data-href="tmap://search?name=%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EA%B4%91%ED%8F%89%EB%A1%9C34%EA%B8%B8%2024" data-fw="1" data-font="Noto Sans KR" data-pad="2.40">티맵</div></div><div class="free-t" style="position: absolute; white-space: pre; font-size: 3.13cqw; line-height: 2; z-index: 5; left: 34cqw; top: 87.2cqw; translate: -3.094cqw 79.599cqw; font-weight: 600; font-family: &quot;Noto Sans KR&quot;, &quot;Noto Serif KR&quot;, serif; color: rgb(28, 31, 28); padding: 1.32cqw 2.4cqw; background-color: rgb(247, 245, 238); border: 1px solid rgb(74, 61, 52);;cursor:pointer" data-x="-3.094" data-y="79.599" data-href="https://map.naver.com/p/search/%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%88%98%EC%84%9C%EB%8F%99%20735" data-fw="1" data-font="Noto Sans KR" data-pad="2.40">공영주차장 지도 바로가기</div></section>
 
 <!-- GIFT -->
 <section class="gift" style="padding-bottom: 2cqw; position: relative;">
@@ -393,18 +410,19 @@ body{background:var(--bg);color:var(--ink);font-family:var(--kr);font-weight:300
   
   <p class="rv wlab" data-x="0.000" data-y="-12.267" style="translate: 0cqw -12.267cqw;">WITH HEART</p>
 
-  <div class="acc rv" data-x="0.000" data-y="-12.267" style="translate: 0cqw -12.267cqw; font-weight: 300; font-family: &quot;Times New Roman&quot;, Tinos, &quot;Noto Serif KR&quot;, serif;">
+<div class="acc rv" data-x="0.000" data-y="-12.267" style="translate: 0cqw -12.267cqw; font-weight: 300; font-family: &quot;Times New Roman&quot;, Tinos, &quot;Noto Serif KR&quot;, serif;">
     <button class="h"><span class="mono">신랑측 · Groom</span><span class="pm">+</span></button>
     <div class="panel">
-      <div class="li"><div><small class="" style="font-weight: 900;">김동현</small>[은행] 000-0000-0000</div><button class="cp" data-c="[은행] 000-0000-0000"><svg class="cpi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-label="복사"><rect x="3.5" y="9" width="11.5" height="11.5" rx="1.5"/><path d="M9 6V4.5A1.5 1.5 0 0 1 10.5 3H19.5A1.5 1.5 0 0 1 21 4.5V13.5A1.5 1.5 0 0 1 19.5 15H18"/></svg></button></div>
+      <div class="li"><div class="nm"><b>김금하</b><span>[은행] 000-0000-0000</span></div><button class="cp" data-c="[은행] 000-0000-0000"><svg class="cpi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-label="복사"><rect x="3.5" y="9" width="11.5" height="11.5" rx="1.5"/><path d="M9 6V4.5A1.5 1.5 0 0 1 10.5 3H19.5A1.5 1.5 0 0 1 21 4.5V13.5A1.5 1.5 0 0 1 19.5 15H18"/></svg></button></div><div class="li"><div class="nm"><b>김명순</b><span>[은행] 000-0000-0000</span></div><button class="cp" data-c="[은행] 000-0000-0000"><svg class="cpi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-label="복사"><rect x="3.5" y="9" width="11.5" height="11.5" rx="1.5"/><path d="M9 6V4.5A1.5 1.5 0 0 1 10.5 3H19.5A1.5 1.5 0 0 1 21 4.5V13.5A1.5 1.5 0 0 1 19.5 15H18"/></svg></button></div><div class="li"><div class="nm"><b>김동현</b><span>[은행] 000-0000-0000</span></div><button class="cp" data-c="[은행] 000-0000-0000"><svg class="cpi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-label="복사"><rect x="3.5" y="9" width="11.5" height="11.5" rx="1.5"/><path d="M9 6V4.5A1.5 1.5 0 0 1 10.5 3H19.5A1.5 1.5 0 0 1 21 4.5V13.5A1.5 1.5 0 0 1 19.5 15H18"/></svg></button></div>
     </div>
   </div>
   <div class="acc rv" data-x="0.000" data-y="-12.267" style="translate: 0cqw -12.267cqw; font-weight: 300; font-family: &quot;Times New Roman&quot;, Tinos, &quot;Noto Serif KR&quot;, serif;">
     <button class="h"><span class="mono">신부측 · Bride</span><span class="pm">+</span></button>
     <div class="panel">
-      <div class="li"><div><small style="font-weight: 900; color: rgb(28, 31, 28);" class="">최수진</small>[국민은행] 655202-01-230929</div><button class="cp" data-c="[국민은행] 655202-01-230929"><svg class="cpi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-label="복사"><rect x="3.5" y="9" width="11.5" height="11.5" rx="1.5"/><path d="M9 6V4.5A1.5 1.5 0 0 1 10.5 3H19.5A1.5 1.5 0 0 1 21 4.5V13.5A1.5 1.5 0 0 1 19.5 15H18"/></svg></button></div>
+      <div class="li"><div class="nm"><b>최성덕</b><span>[은행] 000-0000-0000</span></div><button class="cp" data-c="[은행] 000-0000-0000"><svg class="cpi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-label="복사"><rect x="3.5" y="9" width="11.5" height="11.5" rx="1.5"/><path d="M9 6V4.5A1.5 1.5 0 0 1 10.5 3H19.5A1.5 1.5 0 0 1 21 4.5V13.5A1.5 1.5 0 0 1 19.5 15H18"/></svg></button></div><div class="li"><div class="nm"><b>최수진</b><span>[은행] 000-0000-0000</span></div><button class="cp" data-c="[은행] 000-0000-0000"><svg class="cpi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-label="복사"><rect x="3.5" y="9" width="11.5" height="11.5" rx="1.5"/><path d="M9 6V4.5A1.5 1.5 0 0 1 10.5 3H19.5A1.5 1.5 0 0 1 21 4.5V13.5A1.5 1.5 0 0 1 19.5 15H18"/></svg></button></div>
     </div>
   </div>
+
 </section>
 
 <!-- END -->
@@ -430,7 +448,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--kr);font-weight:300
   <div class="free-t" style="position:absolute;left:0;bottom:0;width:100cqw;height:14cqw;display:flex;align-items:center;justify-content:center;white-space:pre;font-size:2.3cqw;letter-spacing:.14em;line-height:1.8;z-index:5;color:rgba(28,31,28,.6);font-weight:300;translate:0cqw 0cqw" data-x="0.000" data-y="0.000">© sujindonghyeon_2027</div>
 </section>
 
-<section class="popsec" id="pop" style="position: relative; height: 1312.8cqw; isolation: isolate; background: #F4EFE4 url(img/paper-sand.jpg) 0 0/100% auto; padding-bottom: 20cqw; aspect-ratio: auto;">
+<section class="popsec" id="pop" style="position: relative; height: 1358.42cqw; isolation: isolate; background: #EFEDE8 url(img/paper-gray.jpg) 0 0/100% auto; padding-bottom: 0; aspect-ratio: auto;">
 <div class="free-t" style="position:absolute;left:0;top:9cqw;width:100cqw;text-align:center;white-space:pre;font-size:2.05cqw;letter-spacing:.38em;line-height:1.8;z-index:5;color:rgb(28,31,28);translate:0cqw 0cqw" data-x="0.000" data-y="0.000">MORE STORIES</div>
 <div class="frame free" data-x="8.549" data-y="1.096" style="position: absolute; left: 7cqw; top: 18cqw; width: 68.903cqw; height: 103.122cqw; z-index: 4; translate: 8.549cqw 1.096cqw; aspect-ratio: auto;"><img alt="" src="img/s-8c1c9d61.jpg" style="object-position:50% 30%"></div>
 
@@ -443,14 +461,15 @@ body{background:var(--bg);color:var(--ink);font-family:var(--kr);font-weight:300
 저희의 사진과 이야기를 모아봤어요.
 가볍게 구경하고 가셔요!
 화면 클릭시 청첩장으로 돌아갑니다 :)</div><div class="free-t" style="position: absolute; white-space: pre; font-size: 2.59cqw; line-height: 1.7; z-index: 5; left: 34cqw; top: 69.778cqw; translate: 20.552cqw 154.249cqw; font-weight: 300; font-family: &quot;Noto Sans KR&quot;, &quot;Noto Serif KR&quot;, serif; padding: 0.99cqw 1.8cqw; border: 1px solid rgb(28, 31, 28); color: rgb(74, 61, 52); background-color: rgb(247, 245, 238); letter-spacing: -0.02em; text-align: center;" data-x="20.552" data-y="154.249" data-fw="1" data-font="Noto Sans KR" data-pad="1.80">날씨도 좋고, 신기하기도 하고
-너무 즐거웠던 웨딩촬영의 기록 🤍</div><div class="free-t" style="position: absolute; white-space: pre; font-size: 2.59cqw; line-height: 1.7; z-index: 5; left: 34cqw; top: 69.778cqw; translate: 21.347cqw 310.37cqw; font-weight: 300; font-family: &quot;Noto Sans KR&quot;, &quot;Noto Serif KR&quot;, serif; padding: 0.99cqw 1.8cqw; border: 1px solid rgb(28, 31, 28); color: rgb(74, 61, 52); background-color: rgb(247, 245, 238); letter-spacing: -0.02em; text-align: left;" data-x="21.347" data-y="310.370" data-fw="1" data-font="Noto Sans KR" data-pad="1.80">groom 동현
+너무 즐거웠던 웨딩촬영의 기록 🤍</div><div class="free-t" style="position: absolute; white-space: pre; font-size: 2.59cqw; line-height: 1.7; z-index: 5; left: 34cqw; top:124.010cqw; translate: 21.347cqw 310.37cqw; font-weight: 300; font-family: &quot;Noto Sans KR&quot;, &quot;Noto Serif KR&quot;, serif; padding: 0.99cqw 1.8cqw; border: 1px solid rgb(28, 31, 28); color: rgb(74, 61, 52); background-color: rgb(247, 245, 238); letter-spacing: -0.02em; text-align: left;" data-x="21.347" data-y="310.370" data-fw="1" data-font="Noto Sans KR" data-pad="1.80">groom 동현
 ISFP / 개발자
-하루하루를 단단히 쌓아가는 사람</div><div class="free-t" style="position: absolute; white-space: pre; font-size: 2.59cqw; line-height: 1.7; z-index: 5; left: 34cqw; top: 69.778cqw; translate: -22.638cqw 354.386cqw; font-weight: 300; font-family: &quot;Noto Sans KR&quot;, &quot;Noto Serif KR&quot;, serif; padding: 0.99cqw 1.8cqw; border: 1px solid rgb(28, 31, 28); color: rgb(74, 61, 52); background-color: rgb(247, 245, 238); letter-spacing: -0.02em; text-align: left;" data-x="-22.638" data-y="354.386" data-fw="1" data-font="Noto Sans KR" data-pad="1.80">bride 수진
+하루하루를 단단히 쌓아가는 사람</div><div class="free-t" style="position: absolute; white-space: pre; font-size: 2.59cqw; line-height: 1.7; z-index: 5; left: 34cqw; top:124.010cqw; translate: -22.638cqw 354.386cqw; font-weight: 300; font-family: &quot;Noto Sans KR&quot;, &quot;Noto Serif KR&quot;, serif; padding: 0.99cqw 1.8cqw; border: 1px solid rgb(28, 31, 28); color: rgb(74, 61, 52); background-color: rgb(247, 245, 238); letter-spacing: -0.02em; text-align: left;" data-x="-22.638" data-y="354.386" data-fw="1" data-font="Noto Sans KR" data-pad="1.80">bride 수진
 ENFP / 사진작가
-꿈과 모험을 사랑하는 사람</div><div class="free-t" style="position: absolute; white-space: pre; font-size: 2.59cqw; line-height: 1.7; z-index: 5; left: 34cqw; top: 69.778cqw; translate: -13.649cqw 506.72cqw; font-weight: 300; font-family: &quot;Noto Sans KR&quot;, &quot;Noto Serif KR&quot;, serif; padding: 0.99cqw 1.8cqw; border: 1px solid rgb(28, 31, 28); color: rgb(74, 61, 52); background-color: rgb(247, 245, 238); letter-spacing: -0.02em; text-align: left;" data-x="-13.649" data-y="506.720" data-fw="1" data-font="Noto Sans KR" data-pad="1.80">이제는 일상과 꿈 사이에서 새로운 길을 만들어갑니다.</div><div class="free-t" style="position: absolute; white-space: pre; font-size: 2.59cqw; line-height: 1.7; z-index: 5; left: 34cqw; top: 69.778cqw; translate: 10.726cqw 620cqw; font-weight: 300; font-family: &quot;Noto Sans KR&quot;, &quot;Noto Serif KR&quot;, serif; padding: 0.99cqw 1.8cqw; border: 1px solid rgb(28, 31, 28); color: rgb(74, 61, 52); background-color: rgb(247, 245, 238); letter-spacing: -0.02em; text-align: left;" data-x="10.726" data-y="620.000" data-fw="1" data-font="Noto Sans KR" data-pad="1.80">둘다 카메라를 들고 다니며
+꿈과 모험을 사랑하는 사람</div><div class="free-t" style="position: absolute; white-space: pre; font-size: 2.59cqw; line-height: 1.7; z-index: 5; left: 34cqw; top:124.010cqw; translate: -13.649cqw 506.72cqw; font-weight: 300; font-family: &quot;Noto Sans KR&quot;, &quot;Noto Serif KR&quot;, serif; padding: 0.99cqw 1.8cqw; border: 1px solid rgb(28, 31, 28); color: rgb(74, 61, 52); background-color: rgb(247, 245, 238); letter-spacing: -0.02em; text-align: left;" data-x="-13.649" data-y="506.720" data-fw="1" data-font="Noto Sans KR" data-pad="1.80">이제는 일상과 꿈 사이에서 새로운 길을 만들어갑니다.</div><div class="free-t" style="position: absolute; white-space: pre; font-size: 2.59cqw; line-height: 1.7; z-index: 5; left: 34cqw; top:124.010cqw; translate: 10.726cqw 620cqw; font-weight: 300; font-family: &quot;Noto Sans KR&quot;, &quot;Noto Serif KR&quot;, serif; padding: 0.99cqw 1.8cqw; border: 1px solid rgb(28, 31, 28); color: rgb(74, 61, 52); background-color: rgb(247, 245, 238); letter-spacing: -0.02em; text-align: left;" data-x="10.726" data-y="620.000" data-fw="1" data-font="Noto Sans KR" data-pad="1.80">둘다 카메라를 들고 다니며
 소소한 추억을 남기는 걸 좋아해요.
-(어쩌면 결혼식날에도 카메라를 들지도..? 😆)</div><div class="free-t" style="position: absolute; white-space: pre; font-size: 2.59cqw; line-height: 1.7; z-index: 5; left: 34cqw; top: 69.778cqw; translate: -22.638cqw 803.034cqw; font-weight: 300; font-family: &quot;Noto Sans KR&quot;, &quot;Noto Serif KR&quot;, serif; padding: 0.99cqw 1.8cqw; border: 1px solid rgb(28, 31, 28); color: rgb(74, 61, 52); background-color: rgb(247, 245, 238); letter-spacing: -0.02em; text-align: left;" data-x="-22.638" data-y="803.034" data-fw="1" data-font="Noto Sans KR" data-pad="1.80">또다른 취미 중 하나는 요가입니다</div><div class="free-t" style="position: absolute; white-space: pre; font-size: 2.59cqw; line-height: 1.7; z-index: 5; left: 34cqw; top: 69.778cqw; translate: -4.472cqw 824.412cqw; font-weight: 300; font-family: &quot;Noto Sans KR&quot;, &quot;Noto Serif KR&quot;, serif; padding: 0.99cqw 1.8cqw; border: 1px solid rgb(28, 31, 28); color: rgb(74, 61, 52); background-color: rgb(247, 245, 238); letter-spacing: -0.02em; text-align: left;" data-x="-4.472" data-y="824.412" data-fw="1" data-font="Noto Sans KR" data-pad="1.80">와주시는 분들께 미리 동현의 그랜절을 드립니다.. 🤍</div><div class="free-t" style="position: absolute; white-space: pre; font-size: 2.59cqw; line-height: 1.7; z-index: 5; left: 34cqw; top: 69.778cqw; translate: -11.953cqw 951.337cqw; font-weight: 300; font-family: &quot;Noto Sans KR&quot;, &quot;Noto Serif KR&quot;, serif; padding: 0.99cqw 1.8cqw; border: 1px solid rgb(28, 31, 28); color: rgb(74, 61, 52); background-color: rgb(247, 245, 238); letter-spacing: -0.02em; text-align: center;" data-x="-11.953" data-y="951.337" data-fw="1" data-font="Noto Sans KR" data-pad="1.80">좋아하는 커피를 마시며 이야기하는게 가장 즐거운,
-많이 웃는 부부가 되겠습니다 ☺️</div><div class="frame free" style="position: absolute; width: 50.002cqw; height: 72.729cqw; z-index: 4; left: 63.2cqw; top: 162.025cqw; translate: -13.2cqw -17.337cqw; aspect-ratio: auto;" data-x="-13.200" data-y="-17.337"><img alt="" src="img/s-670fca3c.jpg"></div><div class="frame free" style="position: absolute; width: 40cqw; height: 60cqw; z-index: 4; left: 29.333cqw; top: 180.425cqw; translate: -23.969cqw -14.667cqw;" data-x="-23.969" data-y="-14.667"><img alt="" src="img/s-09c90710.jpg"></div><div class="frame free" style="position: absolute; width: 82.188cqw; height: 54.955cqw; z-index: 4; left: 17.067cqw; top: 248.35cqw; translate: -8.16cqw -17.866cqw; aspect-ratio: auto;" data-x="-8.160" data-y="-17.866"><img alt="" src="img/s-932f728f.jpg" data-zoom="1.09" style="object-position: 60% 50%; transform-origin: 60% 50%; transform: scale(1.09);"></div><div class="frame free" style="position: absolute; width: 100cqw; height: 129.616cqw; z-index: 4; left: 47.2cqw; top: 327.017cqw; translate: -46.829cqw 134.801cqw; aspect-ratio: auto;" data-x="-46.829" data-y="134.801"><img alt="" src="img/s-3b7d1dff.jpg" data-zoom="1" style="object-position: 50% 0%; transform-origin: 50% 0%;"></div><div class="frame free" style="position: absolute; width: 75.571cqw; height: 98.215cqw; z-index: 4; left: 96cqw; top: 293.417cqw; translate: -83.415cqw 178.096cqw; aspect-ratio: auto;" data-x="-83.415" data-y="178.096"><img alt="" src="img/s-cba6ff8f.jpg" data-zoom="1" style="object-position: 50% 12%; transform-origin: 50% 12%;"></div><div class="frame free" style="position: absolute; width: 60.221cqw; height: 40.147cqw; z-index: 4; left: 42.133cqw; top: 324.217cqw; translate: -2.826cqw 79.135cqw; aspect-ratio: auto;" data-x="-2.826" data-y="79.135"><img alt="" src="img/s-6bf5c898.jpg"></div><div class="frame free" style="position: absolute; width: 60.22cqw; height: 40.147cqw; z-index: 4; left: 19.733cqw; top: 312.217cqw; translate: -18.974cqw 46.988cqw; aspect-ratio: auto;" data-x="-18.974" data-y="46.988"><img alt="" src="img/s-e6efd52d.jpg"></div><div class="frame free" style="position: absolute; width: 56.123cqw; height: 55.473cqw; z-index: 4; left: 55.467cqw; top: 574.883cqw; translate: -55.805cqw 33.419cqw; aspect-ratio: auto;" data-x="-55.805" data-y="33.419"><img alt="" src="img/s-112d1c35.jpg"></div><div class="frame free" style="position: absolute; width: 44.233cqw; height: 65.782cqw; z-index: 4; left: 61.333cqw; top: 592.217cqw; translate: -5.578cqw 25.767cqw; aspect-ratio: auto;" data-x="-5.578" data-y="25.767"><img alt="" src="img/s-b76aea02.jpg"></div><div class="frame free" style="position: absolute; width: 47.324cqw; height: 29.296cqw; z-index: 4; left: 41.333cqw; top: 633.55cqw; translate: -37.804cqw 33.591cqw; aspect-ratio: auto; border: 1px solid rgb(28, 31, 28);" data-x="-37.804" data-y="33.591"><img alt="" src="img/s-13664345.jpg"></div><div class="frame free" style="position: absolute; width: 102.167cqw; height: 66.572cqw; z-index: 4; left: 59.733cqw; top: 682.483cqw; translate: -59.36cqw 21.223cqw; aspect-ratio: auto;" data-x="-59.360" data-y="21.223"><img alt="" src="img/s-7d39f73a.jpg"></div><div class="frame free" style="position: absolute; width: 100.708cqw; height: 71.086cqw; z-index: 4; left: 65.333cqw; top: 741.417cqw; translate: -65.67cqw 45.263cqw; aspect-ratio: auto;" data-x="-65.670" data-y="45.263"><img alt="" src="img/s-9cdf51c1.jpg" data-zoom="1.06" style="object-position: 89% 100%; transform-origin: 89% 100%; transform: scale(1.06);"></div><div class="frame free" style="position: absolute; width: 33.157cqw; height: 22.105cqw; z-index: 4; left: 58.667cqw; top: 827.017cqw; translate: -53.481cqw 22.007cqw; border: 1px solid rgb(28, 31, 28); aspect-ratio: auto;" data-x="-53.481" data-y="22.007"><img alt="" src="img/s-679ef2a2.jpg"></div><div class="frame free" style="position: absolute; width: 36.155cqw; height: 54.233cqw; z-index: 4; left: 31.2cqw; top: 828.083cqw; translate: 26.214cqw 15.931cqw; border: 1px solid rgb(28, 31, 28); aspect-ratio: auto;" data-x="26.214" data-y="15.931"><img alt="" src="img/s-6d9c8f39.jpg"></div><div class="frame free" style="position: absolute; width: 66.861cqw; height: 101.376cqw; z-index: 4; left: 37.333cqw; top: 882.35cqw; translate: -20.197cqw 33.537cqw; aspect-ratio: auto;" data-x="-20.197" data-y="33.537"><img alt="" src="img/s-cc866318.jpg"></div><div class="frame free" style="position: absolute; width: 100.606cqw; height: 127.873cqw; z-index: 4; left: 91.733cqw; top: 1034.88cqw; translate: -92.351cqw 5.089cqw; aspect-ratio: auto;" data-x="-92.351" data-y="5.089"><img alt="" src="img/s-e2dfa7bd.jpg" data-zoom="1" style="object-position: 50% 28%; transform-origin: 50% 28%;"></div><div class="frame free" style="position: absolute; width: 98.769cqw; height: 136.349cqw; z-index: 4; left: 44cqw; top: 1024.22cqw; translate: -43.242cqw 143.628cqw; aspect-ratio: auto;" data-x="-43.242" data-y="143.628"><img alt="" src="img/s-c72dee1a.jpg"></div><div class="frame free" style="position: absolute; width: 82.187cqw; height: 54.632cqw; z-index: 4; left: 65.367cqw; top: 309.814cqw; translate: -56.459cqw -24.376cqw; aspect-ratio: auto;" data-x="-56.459" data-y="-24.376"><img alt="" src="img/s-dd4b440e.jpg" data-zoom="1" style="object-position: 41% 50%; transform-origin: 41% 50%;"></div></section>
+(어쩌면 결혼식날에도 카메라를 들지도..? 😆)</div><div class="free-t" style="position: absolute; white-space: pre; font-size: 2.59cqw; line-height: 1.7; z-index: 5; left: 34cqw; top:124.010cqw; translate: -22.638cqw 803.034cqw; font-weight: 300; font-family: &quot;Noto Sans KR&quot;, &quot;Noto Serif KR&quot;, serif; padding: 0.99cqw 1.8cqw; border: 1px solid rgb(28, 31, 28); color: rgb(74, 61, 52); background-color: rgb(247, 245, 238); letter-spacing: -0.02em; text-align: left;" data-x="-22.638" data-y="803.034" data-fw="1" data-font="Noto Sans KR" data-pad="1.80">또다른 취미 중 하나는 요가입니다</div><div class="free-t" style="position: absolute; white-space: pre; font-size: 2.59cqw; line-height: 1.7; z-index: 5; left: 34cqw; top:124.010cqw; translate: -4.472cqw 824.412cqw; font-weight: 300; font-family: &quot;Noto Sans KR&quot;, &quot;Noto Serif KR&quot;, serif; padding: 0.99cqw 1.8cqw; border: 1px solid rgb(28, 31, 28); color: rgb(74, 61, 52); background-color: rgb(247, 245, 238); letter-spacing: -0.02em; text-align: left;" data-x="-4.472" data-y="824.412" data-fw="1" data-font="Noto Sans KR" data-pad="1.80">와주시는 분들께 미리 동현의 그랜절을 드립니다.. 🤍</div><div class="free-t" style="position: absolute; white-space: pre; font-size: 2.59cqw; line-height: 1.7; z-index: 5; left: 34cqw; top:124.010cqw; translate: -11.953cqw 951.337cqw; font-weight: 300; font-family: &quot;Noto Sans KR&quot;, &quot;Noto Serif KR&quot;, serif; padding: 0.99cqw 1.8cqw; border: 1px solid rgb(28, 31, 28); color: rgb(74, 61, 52); background-color: rgb(247, 245, 238); letter-spacing: -0.02em; text-align: center;" data-x="-11.953" data-y="951.337" data-fw="1" data-font="Noto Sans KR" data-pad="1.80">좋아하는 커피를 마시며 이야기하는게 가장 즐거운,
+많이 웃는 부부가 되겠습니다 ☺️</div><div class="frame free" style="position: absolute; width:50.000cqw; height: 72.729cqw; z-index: 4; left:50.000cqw; top: 162.025cqw; translate:0cqw -17.337cqw; aspect-ratio: auto;" data-x="-13.200" data-y="-17.337"><img alt="" src="img/s-670fca3c.jpg"></div><div class="frame free" style="position: absolute; width: 40cqw; height: 60cqw; z-index: 4; left: 29.333cqw; top: 180.425cqw; translate: -23.969cqw -14.667cqw;" data-x="-23.969" data-y="-14.667"><img alt="" src="img/s-09c90710.jpg"></div><div class="frame free" style="position: absolute; width: 82.188cqw; height: 54.955cqw; z-index: 4; left: 17.067cqw; top: 248.35cqw; translate: -8.16cqw -17.866cqw; aspect-ratio: auto;" data-x="-8.160" data-y="-17.866"><img alt="" src="img/s-932f728f.jpg" data-zoom="1.09" style="object-position: 60% 50%; transform-origin: 60% 50%; transform: scale(1.09);"></div><div class="frame free" style="position: absolute; width:100.000cqw; height: 129.616cqw; z-index: 4; left:0.000cqw; top:381.249cqw; translate:0cqw 134.801cqw; aspect-ratio: auto;" data-x="-46.829" data-y="134.801"><img alt="" src="img/s-3b7d1dff.jpg" data-zoom="1" style="object-position: 50% 0%; transform-origin: 50% 0%;"></div><div class="frame free" style="position: absolute; width: 75.571cqw; height: 98.215cqw; z-index: 4; left: 96cqw; top:347.649cqw; translate: -83.415cqw 178.096cqw; aspect-ratio: auto;" data-x="-83.415" data-y="178.096"><img alt="" src="img/s-cba6ff8f.jpg" data-zoom="1" style="object-position: 50% 12%; transform-origin: 50% 12%;"></div><div class="frame free" style="position: absolute; width:60.693cqw; height: 40.147cqw; z-index: 4; left:39.307cqw; top:378.449cqw; translate:0cqw 79.135cqw; aspect-ratio: auto;" data-x="-2.826" data-y="79.135"><img alt="" src="img/s-6bf5c898.jpg"></div><div class="frame free" style="position: absolute; width:60.979cqw; height: 40.147cqw; z-index: 4; left:0.000cqw; top:366.449cqw; translate:0cqw 46.988cqw; aspect-ratio: auto;" data-x="-18.974" data-y="46.988"><img alt="" src="img/s-e6efd52d.jpg"></div><div class="frame free" style="position: absolute; width:55.785cqw; height: 55.473cqw; z-index: 4; left:0.000cqw; top:629.115cqw; translate:0cqw 33.419cqw; aspect-ratio: auto;" data-x="-55.805" data-y="33.419"><img alt="" src="img/s-112d1c35.jpg"></div><div class="frame free" style="position: absolute; width:44.245cqw; height: 65.782cqw; z-index: 4; left:55.755cqw; top:646.449cqw; translate:0cqw 25.767cqw; aspect-ratio: auto;" data-x="-5.578" data-y="25.767"><img alt="" src="img/s-b76aea02.jpg"></div><div class="frame free" style="position: absolute; width: 47.324cqw; height: 29.296cqw; z-index: 4; left: 41.333cqw; top:687.782cqw; translate: -37.804cqw 33.591cqw; aspect-ratio: auto; border: 1px solid rgb(28, 31, 28);" data-x="-37.804" data-y="33.591"><img alt="" src="img/s-13664345.jpg"></div><div class="frame free" style="position: absolute; width:100.000cqw; height: 66.572cqw; z-index: 4; left:0.000cqw; top:736.715cqw; translate:0cqw 21.223cqw; aspect-ratio: auto;" data-x="-59.360" data-y="21.223"><img alt="" src="img/s-7d39f73a.jpg"></div><div class="frame free" style="position: absolute; width:100.000cqw; height: 71.086cqw; z-index: 4; left:0.000cqw; top:795.649cqw; translate:0cqw 45.263cqw; aspect-ratio: auto;" data-x="-65.670" data-y="45.263"><img alt="" src="img/s-9cdf51c1.jpg" data-zoom="1.06" style="object-position: 89% 100%; transform-origin: 89% 100%; transform: scale(1.06);"></div><div class="frame free" style="position: absolute; width: 33.157cqw; height: 22.105cqw; z-index: 4; left: 58.667cqw; top:881.249cqw; translate: -53.481cqw 22.007cqw; border: 1px solid rgb(28, 31, 28); aspect-ratio: auto;" data-x="-53.481" data-y="22.007"><img alt="" src="img/s-679ef2a2.jpg"></div><div class="frame free" style="position: absolute; width: 36.155cqw; height: 54.233cqw; z-index: 4; left: 31.2cqw; top:882.315cqw; translate: 26.214cqw 15.931cqw; border: 1px solid rgb(28, 31, 28); aspect-ratio: auto;" data-x="26.214" data-y="15.931"><img alt="" src="img/s-6d9c8f39.jpg"></div><div class="frame free" style="position: absolute; width: 66.861cqw; height: 101.376cqw; z-index: 4; left: 37.333cqw; top:936.582cqw; translate: -20.197cqw 33.537cqw; aspect-ratio: auto;" data-x="-20.197" data-y="33.537"><img alt="" src="img/s-cc866318.jpg"></div><div class="frame free" style="position: absolute; width:100.000cqw; height: 127.873cqw; z-index: 4; left:0.000cqw; top:1089.112cqw; translate:0cqw 5.089cqw; aspect-ratio: auto;" data-x="-92.351" data-y="5.089"><img alt="" src="img/s-e2dfa7bd.jpg" data-zoom="1" style="object-position: 50% 28%; transform-origin: 50% 28%;"></div><div class="frame free" style="position: absolute; width:100.000cqw; height:136.849cqw; z-index: 4; left:0.000cqw; top:1078.452cqw; translate:0.0cqw 143.128cqw; aspect-ratio: auto;" data-x="-43.242" data-y="143.628"><img alt="" src="img/s-c72dee1a.jpg"></div><div class="frame free" style="position: absolute; width: 82.187cqw; height:55.132cqw; z-index: 4; left: 65.367cqw; top: 309.814cqw; translate:-56.459cqw -24.876cqw; aspect-ratio: auto;" data-x="-56.459" data-y="-24.376"><img alt="" src="img/s-dd4b440e.jpg" data-zoom="1" style="object-position: 41% 50%; transform-origin: 41% 50%;"></div><div class="frame free" style="position:absolute;left:65.367cqw;top:309.814cqw;width:82.187cqw;height:54.632cqw;z-index:4;translate:-56.459cqw 29.854cqw;aspect-ratio:auto;" data-x="-56.459" data-y="29.854"><img alt="" src="img/p-propose.jpg" style="object-position:50% 50%"></div>
+</section>
 
 </main>
 
@@ -508,72 +527,28 @@ if(shKakao)shKakao.onclick=async()=>{
 };
 
 // ===== v2: 지도 · 확대 보기 · 팝업 =====
-const NAVER_KEY='%VITE_NAVER_MAP_CLIENT_ID%'; // 네이버 클라우드 플랫폼 > Maps > Web Dynamic Map 에서 발급한 Client ID 를 여기에 넣으면 실제 네이버 지도가 뜹니다
+const NAVER_KEY=''; // 네이버 클라우드 플랫폼 > Maps > Web Dynamic Map 에서 발급한 Client ID 를 여기에 넣으면 실제 네이버 지도가 뜹니다
 function initNaverMap(){
-  if(!NAVER_KEY || NAVER_KEY.startsWith('%')) {
-    console.error('Naver Map API Key is missing');
-    return;
-  }
-
-  const sc = document.createElement('script');
-
-  sc.src = 'https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId='
-    + NAVER_KEY
-    + '&submodules=geocoder';
-
-  sc.onload = () => {
-    console.log('Naver Maps loaded:', !!window.naver?.maps);
-    console.log('Naver Geocoder loaded:', !!window.naver?.maps?.Service);
-
-    if (!window.naver?.maps?.Service) {
-      console.error('Naver Geocoder module is not available.');
-      return;
-    }
-
-    document.querySelectorAll('.mapbox[data-addr]').forEach(box => {
-      naver.maps.Service.geocode(
-        { query: box.dataset.addr },
-        (status, response) => {
-          const address =
-            status === naver.maps.Service.Status.OK &&
-            response.v2.addresses[0];
-
-          if (!address) {
-            console.error('Geocoding failed:', box.dataset.addr, status);
-            return;
-          }
-
-          const position = new naver.maps.LatLng(
-            address.y,
-            address.x
-          );
-
-          const map = new naver.maps.Map(
-            box.querySelector('.map-live'),
-            {
-              center: position,
-              zoom: 17,
-              scaleControl: false,
-              mapDataControl: false,
-              zoomControl: false
-            }
-          );
-
-          new naver.maps.Marker({
-            position: position,
-            map: map
-          });
-
-          box.classList.add('live');
-        }
-      );
+  if(!NAVER_KEY)return;
+  const ready=()=>window.naver&&naver.maps&&naver.maps.Service&&typeof naver.maps.Service.geocode==='function';
+  const render=()=>document.querySelectorAll('.mapbox[data-addr]').forEach(box=>{
+    if(box.dataset.mi==='1')return;box.dataset.mi='1';
+    naver.maps.Service.geocode({query:box.dataset.addr},(st,res)=>{
+      const a=st===naver.maps.Service.Status.OK&&res.v2.addresses[0];
+      if(!a){box.dataset.mi='';console.error('Geocoding failed',box.dataset.addr,st);return}
+      const p=new naver.maps.LatLng(Number(a.y),Number(a.x));
+      const live=box.querySelector('.map-live');
+      if(!live){console.error('Map element not found');return}
+      box.classList.add('live'); // 지도 칸을 먼저 보이게 해야 크기가 잡힙니다
+      const m=new naver.maps.Map(live,{center:p,zoom:17,scaleControl:false,mapDataControl:false,zoomControl:false});
+      new naver.maps.Marker({position:p,map:m});
     });
-  };
-
-  sc.onerror = () => {
-    console.error('Failed to load Naver Maps SDK:', sc.src);
-  };
-
+  });
+  const wait=(n)=>{if(ready())render();else if(n>0)setTimeout(()=>wait(n-1),200);else console.error('Naver Geocoder is not available')};
+  const sc=document.createElement('script');
+  sc.src='https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId='+NAVER_KEY+'&submodules=geocoder';
+  sc.onload=()=>wait(50);
+  sc.onerror=()=>console.error('Naver Maps SDK loading failed');
   document.head.appendChild(sc);
 }
 addEventListener('DOMContentLoaded',()=>{
@@ -594,7 +569,7 @@ addEventListener('DOMContentLoaded',()=>{
   }
   // 사진 확대 보기
   const lb=document.createElement('div');lb.id='lb';
-  lb.innerHTML='<div class="cnt"></div><button class="x" aria-label="닫기">×</button><button class="nv p" aria-label="이전">‹</button><img alt=""><button class="nv n" aria-label="다음">›</button>';
+  lb.innerHTML='<div class="cnt"></div><button class="nv p" aria-label="이전">‹</button><img alt=""><button class="nv n" aria-label="다음">›</button>';
   document.body.appendChild(lb);
   const im=lb.querySelector('img'),cnt=lb.querySelector('.cnt');
   let list=[],at=0;
@@ -622,6 +597,20 @@ addEventListener('DOMContentLoaded',()=>{
 (function(){var d=document.getElementById('dd6d');if(!d)return;var T=new Date('2027-01-24T11:30:00+09:00').getTime(),h=document.getElementById('dd6h'),i=document.getElementById('dd6i'),c=document.getElementById('dd6s'),m=document.getElementById('dd6m');
 function t(){var x=T-Date.now();if(x<0)x=0;var D=Math.floor(x/864e5),H=Math.floor(x%864e5/36e5),I=Math.floor(x%36e5/6e4),S=Math.floor(x%6e4/1e3);d.textContent=D;h.textContent=H;i.textContent=I;c.textContent=S;m.innerHTML=T-Date.now()>0?'수진 ♡ 동현의 결혼식까지 <em>'+D+'일</em> 남았어요':'함께해 주셔서 감사합니다'}
 t();setInterval(t,1000)})();
+
+/* more stories typewriter */
+(function(){var w=document.getElementById('twl');if(!w)return;var tt=w.querySelector('.tt'),cr=w.querySelector('.cr'),T=null,on=false,run=0;
+function sl(ms){return new Promise(function(r){T=setTimeout(r,ms)})}
+function d(){return 70+Math.random()*95}
+async function type(id,str){for(var i=0;i<str.length;i++){if(id!==run)return false;tt.textContent+=str[i];cr.classList.remove('bl');await sl(str[i]===' '?d()+90:d())}return true}
+async function back(id,n,ms){for(var i=0;i<n;i++){if(id!==run)return false;tt.textContent=tt.textContent.slice(0,-1);await sl(ms)}return true}
+async function loop(id){var first=true;while(id===run){tt.textContent='';cr.classList.add('bl');await sl(900);if(id!==run)return;
+if(!await type(id,'MORE STO'))return;
+if(first){if(!await type(id,'IR'))return;cr.classList.add('bl');await sl(520);cr.classList.remove('bl');if(!await back(id,2,120))return;await sl(260)}
+if(!await type(id,'RIES'))return;await sl(240);if(!await type(id,'  >'))return;first=false;
+cr.classList.add('bl');await sl(3600);cr.classList.remove('bl');
+if(!await back(id,tt.textContent.length,38))return;cr.classList.add('bl');await sl(700)}}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!on){on=true;run++;loop(run)}}else{on=false;run++;clearTimeout(T);tt.textContent='';cr.classList.add('bl')}})},{threshold:.4});io.observe(w)})();
 </script>
 
 
