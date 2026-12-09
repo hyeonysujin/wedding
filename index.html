@@ -357,7 +357,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--kr);font-weight:300
       
       
       <div class="free-t" style="position:absolute;left:0;width:100%;text-align:center;white-space:normal;word-break:keep-all;color:rgb(28,31,28);z-index:5;line-height:1.95;translate:0cqw 0cqw;top:128cqw;font-weight:600;font-size:3.2cqw;letter-spacing:.12em" data-x="0.000" data-y="0.000">대절버스 [강릉]</div>
-      <div class="mapbox cmap" data-addr="강원특별자치도 강릉시 강릉대로 33" style="position:absolute;left:0;top:137cqw;width:100%;height:56cqw;aspect-ratio:auto;z-index:4">
+      <div class="mapbox cmap" data-addr="강원특별자치도 강릉시 강릉대로 33" data-lat="37.751776" data-lng="128.877429" data-zoom="17" style="position:absolute;left:0;top:137cqw;width:100%;height:56cqw;aspect-ratio:auto;z-index:4">
         <div class="map-live"></div>
         <a class="map-fb" href="https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EA%B0%95%EB%A6%89%EC%8B%9C%20%EA%B0%95%EB%A6%89%EB%8C%80%EB%A1%9C%2033" target="_blank" rel="noopener">
           <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -531,17 +531,20 @@ const NAVER_KEY='wi1i8g6ruk'; // 네이버 클라우드 플랫폼 > Maps > Web D
 function initNaverMap(){
   if(!NAVER_KEY)return;
   const ready=()=>window.naver&&naver.maps&&naver.maps.Service&&typeof naver.maps.Service.geocode==='function';
+  const draw=(box,p)=>{
+    const live=box.querySelector('.map-live');
+    if(!live){console.error('Map element not found');return}
+    box.classList.add('live'); // 지도 칸을 먼저 보이게 해야 크기가 잡힙니다
+    const m=new naver.maps.Map(live,{center:p,zoom:+box.dataset.zoom||17,scaleControl:false,mapDataControl:false,zoomControl:false});
+    new naver.maps.Marker({position:p,map:m});
+  };
   const render=()=>document.querySelectorAll('.mapbox[data-addr]').forEach(box=>{
     if(box.dataset.mi==='1')return;box.dataset.mi='1';
+    if(box.dataset.lat&&box.dataset.lng){draw(box,new naver.maps.LatLng(+box.dataset.lat,+box.dataset.lng));return} // 좌표를 직접 지정한 지도
     naver.maps.Service.geocode({query:box.dataset.addr},(st,res)=>{
       const a=st===naver.maps.Service.Status.OK&&res.v2.addresses[0];
       if(!a){box.dataset.mi='';console.error('Geocoding failed',box.dataset.addr,st);return}
-      const p=new naver.maps.LatLng(Number(a.y),Number(a.x));
-      const live=box.querySelector('.map-live');
-      if(!live){console.error('Map element not found');return}
-      box.classList.add('live'); // 지도 칸을 먼저 보이게 해야 크기가 잡힙니다
-      const m=new naver.maps.Map(live,{center:p,zoom:17,scaleControl:false,mapDataControl:false,zoomControl:false});
-      new naver.maps.Marker({position:p,map:m});
+      draw(box,new naver.maps.LatLng(Number(a.y),Number(a.x)));
     });
   });
   const wait=(n)=>{if(ready())render();else if(n>0)setTimeout(()=>wait(n-1),200);else console.error('Naver Geocoder is not available')};
