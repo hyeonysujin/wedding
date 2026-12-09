@@ -510,16 +510,70 @@ if(shKakao)shKakao.onclick=async()=>{
 // ===== v2: 지도 · 확대 보기 · 팝업 =====
 const NAVER_KEY='%VITE_NAVER_MAP_CLIENT_ID%'; // 네이버 클라우드 플랫폼 > Maps > Web Dynamic Map 에서 발급한 Client ID 를 여기에 넣으면 실제 네이버 지도가 뜹니다
 function initNaverMap(){
-  if(!NAVER_KEY)return;
-  const sc=document.createElement('script');
-  sc.src='https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId='+NAVER_KEY+'&submodules=geocoder';
-  sc.onload=()=>document.querySelectorAll('.mapbox[data-addr]').forEach(box=>naver.maps.Service.geocode({query:box.dataset.addr},(st,res)=>{
-    const a=st===naver.maps.Service.Status.OK&&res.v2.addresses[0]; if(!a)return;
-    const p=new naver.maps.LatLng(a.y,a.x);
-    const m=new naver.maps.Map(box.querySelector('.map-live'),{center:p,zoom:17,scaleControl:false,mapDataControl:false,zoomControl:false});
-    new naver.maps.Marker({position:p,map:m});
-    box.classList.add('live');
-  }));
+  if(!NAVER_KEY || NAVER_KEY.startsWith('%')) {
+    console.error('Naver Map API Key is missing');
+    return;
+  }
+
+  const sc = document.createElement('script');
+
+  sc.src = 'https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId='
+    + NAVER_KEY
+    + '&submodules=geocoder';
+
+  sc.onload = () => {
+    console.log('Naver Maps loaded:', !!window.naver?.maps);
+    console.log('Naver Geocoder loaded:', !!window.naver?.maps?.Service);
+
+    if (!window.naver?.maps?.Service) {
+      console.error('Naver Geocoder module is not available.');
+      return;
+    }
+
+    document.querySelectorAll('.mapbox[data-addr]').forEach(box => {
+      naver.maps.Service.geocode(
+        { query: box.dataset.addr },
+        (status, response) => {
+          const address =
+            status === naver.maps.Service.Status.OK &&
+            response.v2.addresses[0];
+
+          if (!address) {
+            console.error('Geocoding failed:', box.dataset.addr, status);
+            return;
+          }
+
+          const position = new naver.maps.LatLng(
+            address.y,
+            address.x
+          );
+
+          const map = new naver.maps.Map(
+            box.querySelector('.map-live'),
+            {
+              center: position,
+              zoom: 17,
+              scaleControl: false,
+              mapDataControl: false,
+              zoomControl: false
+            }
+          );
+
+          new naver.maps.Marker({
+            position: position,
+            map: map
+          });
+
+          box.classList.add('live');
+        }
+      );
+    });
+  };
+
+  sc.onerror = () => {
+    console.error('Failed to load Naver Maps SDK:', sc.src);
+  };
+
   document.head.appendChild(sc);
 }
 addEventListener('DOMContentLoaded',()=>{
