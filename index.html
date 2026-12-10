@@ -518,7 +518,7 @@ if(shKakao)shKakao.onclick=async()=>{
     try{
       if(!window.Kakao){await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
       if(!Kakao.isInitialized())Kakao.init(KAKAO_KEY);
-      Kakao.Share.sendDefault({objectType:'feed',content:{title:'김동현 & 최수진 결혼합니다',description:'2027년 1월 24일 일요일 오전 11시 30분 · 식물관 PH',imageUrl:new URL('img/main-DSC02897-45.jpg',url).href,link:{mobileWebUrl:url,webUrl:url}},buttons:[{title:'청첩장 보기',link:{mobileWebUrl:url,webUrl:url}}]});
+      Kakao.Share.sendDefault({objectType:'feed',content:{title:'김동현 & 최수진 결혼합니다',description:'2027년 1월 24일 일요일 오전 11시 30분 · 식물관 PH',imageUrl:new URL('img/main-DSC02897-46.jpg',url).href,link:{mobileWebUrl:url,webUrl:url}},buttons:[{title:'청첩장 보기',link:{mobileWebUrl:url,webUrl:url}}]});
       return;
     }catch(e){}
   }
